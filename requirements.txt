@@ -1,0 +1,8 @@
+python-dotenv ##this is used for calling environment variable
+pandas 
+numpy
+matplotlib
+seaborn
+dill 
+flask
+scikit-learn
