@@ -1,3 +1,4 @@
+
 python-dotenv ##this is used for calling environment variable
 pandas 
 numpy
@@ -6,3 +7,7 @@ seaborn
 dill 
 flask
 scikit-learn
+pymongo
+certifi
+
+##-e .
