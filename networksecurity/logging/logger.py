@@ -4,7 +4,6 @@ from datetime import datetime
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
 LOG_FILE=f"{datetime.now().strftime('%d_%m_%y_%H_%M_%S')}.log"
-
 logs_path=os.path.join(ROOT_DIR,'logs')
 os.makedirs(logs_path,exist_ok=True) 
 
