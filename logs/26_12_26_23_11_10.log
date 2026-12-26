@@ -1,0 +1,10 @@
+[2026-12-26 23:11:11,599] 13-root-INFO-enter into try block
+[2026-12-26 23:11:11,599] 17-root-INFO-Initiate the data ingestion
+[2026-12-26 23:11:14,063] 64-root-INFO-Perform train test split on the dataset
+[2026-12-26 23:11:14,063] 66-root-INFO-exited split_data_as_train_test method of data ingestion class
+[2026-12-26 23:11:14,063] 70-root-INFO-Exporting train and test file path
+[2026-12-26 23:11:14,085] 77-root-INFO-exported into train and test file path
+[2026-12-26 23:11:15,212] 64-root-INFO-Perform train test split on the dataset
+[2026-12-26 23:11:15,212] 66-root-INFO-exited split_data_as_train_test method of data ingestion class
+[2026-12-26 23:11:15,212] 70-root-INFO-Exporting train and test file path
+[2026-12-26 23:11:15,236] 77-root-INFO-exported into train and test file path

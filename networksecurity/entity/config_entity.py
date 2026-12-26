@@ -8,7 +8,7 @@ print(Training_pipeline.ARTIFACT_DIR)
 
 class TrainingPipelineConfig:
     def __init__(self,timestamp=datetime.now()):
-        timestamp=timestamp.strftime("%d_%M_%Y_%H_%M_%S")
+        timestamp=timestamp.strftime("%d_%m_%Y_%H_%M_%S")
         self.pipeline_name=Training_pipeline.PIPELINE_NAME
         self.artifact_name=Training_pipeline.ARTIFACT_DIR
         self.artifact_dir=os.path.join(self.artifact_name,timestamp)
