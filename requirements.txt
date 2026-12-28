@@ -9,5 +9,5 @@ flask
 scikit-learn
 pymongo
 certifi
-
+pickle
 ##-e .
