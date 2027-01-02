@@ -80,8 +80,10 @@ class DataValidation:
             train_dataframe=DataValidation.read_data(train_file_path)
             test_dataframe=DataValidation.read_data(test_file_path)
 
+            logging.info("Validating Number of columns")
             #validate number of columns
             train_status=self.validate_number_of_columns(dataframe=train_dataframe)
+            error_message=" "
             if not train_status:
                 error_message=f"{error_message} Train dataframe does not contain all columns.\n"
 
@@ -89,9 +91,23 @@ class DataValidation:
             if not test_status:
                 error_message=f"{error_message} Test dataframe does not contain all columns.\n"
 
+            logging.info("check for dataset drift")
             ##lets check data drift
+            status=self.detect_dataset_drift(base_df=train_dataframe,current_df=test_dataframe)
+            dir_path=os.path.dirname(self.data_validation_config.valid_train_file_path)
+            os.makedirs(dir_path,exist_ok=True)
+            train_dataframe.to_csv(self.data_validation_config.valid_train_file_path,header=True,index=False)
+            test_dataframe.to_csv(self.data_validation_config.valid_test_file_path,header=True,index=False)
 
-        
+            data_validation_artifact=DataValidationArtifact(validation_status=status,
+                                                            valid_train_file_path=self.data_validation_config.valid_train_file_path,
+                                                            valid_test_file_path=self.data_validation_config.valid_test_file_path,
+                                                            invalid_train_file_path=None,
+                                                            invalid_test_file_path=None,
+                                                            drift_report_file_path=self.data_validation_config.data_drift_report_file_path
+
+            )
+            return data_validation_artifact
         except Exception as e:
             raise NetworkSecurityException(e,sys)
    
